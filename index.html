@@ -49,12 +49,36 @@
   <section class="pn">
     <div class="pn-bar">
       <span class="t">Release register</span>
-      <span class="v">v1.11.0</span>
+      <span class="v">v1.12.0</span>
     </div>
 
     <div class="pn-body">
       <div class="pn-inner">
 
+        <article class="pn-entry">
+          <div class="pn-v">
+            <span class="n">v1.12.0</span>
+            <span class="d">13 Dec 2026</span>
+          </div>
+          <ul>
+            <li>Expanded profile coverage in dedicated workers: browser, OS, graphics, language and timezone now match the page.</li>
+            <li>Improved compatibility with bot checks that compare the page with its workers, especially for profiles of a different OS.</li>
+            <li>Extended spoofing to more kinds of pop-ups and embedded frames.</li>
+            <li>Profiles now apply even earlier while a page is loading.</li>
+            <li>Fingerprint noise now varies more between sites, including for trackers embedded on several of them.</li>
+            <li>Upgraded timezone spoofing: more accurate dates and daylight saving changes.</li>
+            <li>Refined how spoofed functions present themselves, so they look closer to native ones.</li>
+            <li>Added a new private channel between the extension's components.</li>
+            <li>WebRTC detection is now more precise: the card appears when a site starts a connection that can reveal an IP address.</li>
+            <li>Ad and tracker blocking now stays on for whitelisted sites while its toggle is on.</li>
+            <li>Improved the whitelist: embedded content follows the site's exemption more consistently, and changes apply more reliably.</li>
+            <li>The activity log now lives in memory only, clears with the browser session, and keeps no cookie values or page addresses.</li>
+            <li>With resolution spoofing off, window size and position now update live as you resize.</li>
+            <li>Cleaner Information tab: accurate detection times, readable language names and tidier cards.</li>
+            <li>The default icon in the extension's header has been replaced with our original mascot.</li>
+            <li>Refreshed header layout: a larger title, the current site shown right under it, and evenly aligned controls.</li>
+          </ul>
+        </article>
         <article class="pn-entry">
           <div class="pn-v">
             <span class="n">v1.11.0</span>
