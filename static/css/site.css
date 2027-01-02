@@ -43,6 +43,8 @@ a{color:inherit;}
 
 /* -------------------------------------------------------------- masthead */
 .mast{
+  position:relative;
+  z-index:20;
   flex:0 0 auto;
   display:flex;
   justify-content:space-between;
@@ -66,7 +68,8 @@ a{color:inherit;}
 .mast-name em{font-style:normal;color:var(--yellow);}
 
 .mast-nav{display:flex;flex-wrap:wrap;gap:8px;}
-.mast-nav a{
+.mast-nav > a,
+.mast-more{
   background:var(--yellow);
   color:var(--ink);
   padding:4px 9px;
@@ -77,8 +80,82 @@ a{color:inherit;}
   text-transform:uppercase;
   text-decoration:none;
 }
-.mast-nav a:hover,
-.mast-nav a.on{background:var(--ink);color:var(--yellow);}
+.mast-nav > a:hover,
+.mast-nav > a.on,
+.mast-more:hover,
+.mast-more[aria-expanded="true"]{background:var(--ink);color:var(--yellow);}
+
+/* Button with a list of links. */
+.mast-group{position:relative;}
+.mast-more{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  border:0;
+  line-height:inherit;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.mast-more::after{
+  content:"";
+  border:4px solid transparent;
+  border-top:5px solid currentColor;
+  border-bottom:0;
+}
+.mast-more[aria-expanded="true"]::after{transform:rotate(180deg);}
+
+.mast-list{
+  display:none;
+  position:absolute;
+  top:calc(100% + 8px);
+  right:0;
+  min-width:max(100%,180px);
+  background:var(--paper);
+  border:2px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);
+}
+.mast-more[aria-expanded="true"] + .mast-list{display:block;}
+
+/* Each link is a ticket with a stub on the right. */
+.mast-list a{
+  position:relative;
+  display:block;
+  padding:9px 52px 9px 14px;
+  font-family:var(--f-display);
+  font-size:.76rem;
+  font-weight:800;
+  letter-spacing:.02em;word-spacing:.05em;
+  text-transform:uppercase;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.mast-list a + a{border-top:2px dashed rgba(21,17,16,.4);}
+.mast-list a::before{
+  content:"";
+  position:absolute;
+  inset:0 0 0 auto;
+  width:38px;
+  background:var(--paper-3);
+  border-left:2px dashed rgba(21,17,16,.4);
+}
+/* The arrow on the stub. */
+.mast-list a::after{
+  content:"";
+  position:absolute;
+  top:calc(50% - 4px);
+  right:14px;
+  width:9px;
+  height:9px;
+  border:solid currentColor;
+  border-width:2px 2px 0 0;
+  background:linear-gradient(to bottom right,
+    transparent calc(50% - 1px),currentColor calc(50% - 1px),
+    currentColor calc(50% + 1px),transparent calc(50% + 1px));
+}
+.mast-list a:hover{background:var(--ink);color:var(--yellow);}
+.mast-list a:hover::before{background:var(--red);}
+.mast-list a:hover::after{color:var(--paper);}
+.mast-list a:focus-visible{outline-offset:-3px;}
 
 .mast-toggle{
   display:none;
@@ -266,10 +343,18 @@ h1{
   }
   .js .mast-nav.open{display:flex;}
 
-  .js .mast-nav a{
+  .js .mast-nav > a,
+  .js .mast-more{
     padding:9px 12px;
     font-size:.78rem;
   }
+
+  /* Lists open in place, under their button. */
+  .mast-more{width:100%;justify-content:space-between;}
+  .mast-list{position:static;border:0;box-shadow:none;}
+  .mast-list a{padding:11px 54px 11px 26px;white-space:normal;}
+  .mast-list a::before{width:42px;}
+  .mast-list a::after{right:16px;}
 }
 
 @media (max-width:700px){
